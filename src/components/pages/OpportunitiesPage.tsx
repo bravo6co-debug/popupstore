@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Label } from '../ui/label';
 import { Textarea } from '../ui/textarea';
 import { MapPin, Calendar, Users, Clock, Search, Filter } from 'lucide-react';
+import { toast } from 'sonner';
 
 interface PopupOpportunity {
   id: string;
@@ -116,12 +117,7 @@ export function OpportunitiesPage() {
 
   const submitApplication = () => {
     // 실제로는 API 호출
-    console.log('Application submitted:', {
-      opportunityId: selectedOpportunity?.id,
-      sellerId: user?.id,
-      ...applicationForm
-    });
-    alert('신청이 완료되었습니다!');
+    toast.success('신청이 완료되었습니다!');
     setSelectedOpportunity(null);
     setApplicationForm({ proposal: '', portfolio: '', experience: '' });
   };
