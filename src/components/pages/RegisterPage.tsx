@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { Checkbox } from '../ui/checkbox';
 import { Building2, User, Mail, Lock, Phone, MapPin, FileText } from 'lucide-react';
+import { toast } from 'sonner';
 
 export function RegisterPage() {
   const navigate = useNavigate();
@@ -37,25 +38,25 @@ export function RegisterPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Validation
     if (!formData.email || !formData.password || !formData.name) {
-      alert('필수 항목을 모두 입력해주세요.');
+      toast.error('필수 항목을 모두 입력해주세요.');
       return;
     }
-    
+
     if (formData.password !== formData.confirmPassword) {
-      alert('비밀번호가 일치하지 않습니다.');
+      toast.error('비밀번호가 일치하지 않습니다.');
       return;
     }
-    
+
     if (!formData.agreeTerms || !formData.agreePrivacy) {
-      alert('필수 약관에 동의해주세요.');
+      toast.error('필수 약관에 동의해주세요.');
       return;
     }
 
     // Mock registration success
-    alert('회원가입이 완료되었습니다. 로그인해주세요.');
+    toast.success('회원가입이 완료되었습니다. 로그인해주세요.');
     navigate('/login');
   };
 

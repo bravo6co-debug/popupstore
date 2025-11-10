@@ -10,6 +10,7 @@ import { Label } from '../ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import { Search, Plus, HelpCircle, MessageCircle, ThumbsUp, User, Building2, Clock } from 'lucide-react';
 import { useAuth } from '../../App';
+import { toast } from 'sonner';
 
 interface Question {
   id: string;
@@ -169,12 +170,12 @@ export function QnaPage() {
 
   const handleCreateQuestion = () => {
     if (!newQuestion.title || !newQuestion.content || !newQuestion.category) {
-      alert('제목, 내용, 카테고리를 모두 입력해주세요.');
+      toast.error('제목, 내용, 카테고리를 모두 입력해주세요.');
       return;
     }
 
     // Mock create question
-    alert('질문이 등록되었습니다.');
+    toast.success('질문이 등록되었습니다.');
     setNewQuestion({ title: '', content: '', category: '', tags: '' });
     setIsCreateDialogOpen(false);
   };

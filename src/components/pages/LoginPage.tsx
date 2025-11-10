@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import { Building2, User, Mail, Lock } from 'lucide-react';
 import { useAuth } from '../../App';
+import { toast } from 'sonner';
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -33,7 +34,7 @@ export function LoginPage() {
       login(mockUser);
       navigate(userType === 'seller' ? '/seller' : '/organization');
     } else {
-      alert('이메일과 비밀번호를 모두 입력해주세요.');
+      toast.error('이메일과 비밀번호를 모두 입력해주세요.');
     }
   };
 
@@ -128,17 +129,6 @@ export function LoginPage() {
                 </Link>
               </p>
             </div>
-          </CardContent>
-        </Card>
-
-        {/* Demo credentials */}
-        <Card className="mt-6">
-          <CardHeader>
-            <CardTitle className="text-sm">데모 계정 안내</CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-gray-600">
-            <p>셀러: seller@demo.com / password123</p>
-            <p>기관: org@demo.com / password123</p>
           </CardContent>
         </Card>
       </div>

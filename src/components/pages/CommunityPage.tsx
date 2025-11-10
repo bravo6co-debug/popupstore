@@ -10,6 +10,8 @@ import { Label } from '../ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import { Search, Plus, MessageCircle, ThumbsUp, Clock, User, Building2, TrendingUp, Star } from 'lucide-react';
 import { useAuth } from '../../App';
+import { toast } from 'sonner';
+import { getCurrentDate } from '../../utils/date';
 
 interface Post {
   id: string;
@@ -154,7 +156,7 @@ export function CommunityPage() {
 
   const handleCreatePost = () => {
     if (!newPost.title || !newPost.content || !newPost.category) {
-      alert('제목, 내용, 카테고리를 모두 입력해주세요.');
+      toast.error('제목, 내용, 카테고리를 모두 입력해주세요.');
       return;
     }
 
@@ -165,7 +167,7 @@ export function CommunityPage() {
         name: user?.name || '익명',
         type: user?.type || 'seller'
       },
-      createdAt: new Date().toISOString().split('T')[0].replace(/-/g, '.'),
+      createdAt: getCurrentDate(),
       likeCount: 0,
       commentCount: 0,
       viewCount: 0,
@@ -173,6 +175,7 @@ export function CommunityPage() {
     };
 
     setPosts(prev => [post, ...prev]);
+    toast.success('게시글이 등록되었습니다.');
     setNewPost({ title: '', content: '', category: '', tags: '' });
     setIsCreateDialogOpen(false);
   };

@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Label } from '../ui/label';
 import { Calendar, Plus, Users, Building2, MapPin, Clock, Search, Star, TrendingUp } from 'lucide-react';
 import { useAuth } from '../../App';
+import { toast } from 'sonner';
 
 interface Recruitment {
   id: string;
@@ -165,12 +166,12 @@ export function OrganizationDashboard() {
 
   const handleCreateRecruitment = () => {
     if (!newRecruitment.title || !newRecruitment.description || !newRecruitment.category) {
-      alert('필수 항목을 모두 입력해주세요.');
+      toast.error('필수 항목을 모두 입력해주세요.');
       return;
     }
 
     // Mock create recruitment
-    alert('모집 공고가 등록되었습니다.');
+    toast.success('모집 공고가 등록되었습니다.');
     setNewRecruitment({
       title: '', location: '', period: '', deadline: '', category: '',
       description: '', requirements: '', benefits: '', maxApplicants: ''
